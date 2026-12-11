@@ -30,6 +30,16 @@ func TestMain(m *testing.M) {
 	os.Exit(m.Run())
 }
 
+func TestBuildVersion(t *testing.T) {
+	t.Parallel()
+
+	// Test binaries have no module version, so the -X default is kept.
+	got := buildVersion()
+	if got != "dev" {
+		t.Errorf("buildVersion() = %q, want %q", got, "dev")
+	}
+}
+
 func TestPulseURL(t *testing.T) {
 	t.Parallel()
 

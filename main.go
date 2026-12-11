@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"runtime/debug"
 	"strings"
 	"syscall"
 	"text/template"
@@ -42,7 +43,17 @@ const (
 	levelOff = slog.LevelError + 1 // above every level logged: silent by default
 )
 
-var version = "dev"
+var version = "dev" // set by GoReleaser via -X
+
+// buildVersion is version, or the module version for builds without -X (e.g. go install).
+func buildVersion() string {
+	info, ok := debug.ReadBuildInfo()
+	if version != "dev" || !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return version
+	}
+
+	return info.Main.Version
+}
 
 var (
 	errMissingPulse   = errors.New("--pulse or UPDOWN_PULSE is required")
@@ -208,7 +219,7 @@ func run(args []string, getenv func(string) string) int {
 	}
 
 	if opts.version {
-		_, _ = fmt.Fprintln(os.Stdout, version)
+		_, _ = fmt.Fprintln(os.Stdout, buildVersion())
 
 		return 0
 	}
@@ -434,7 +445,7 @@ func sendOnce(client *http.Client, target string, body []byte, post bool) (bool,
 		return false, fmt.Errorf("request: %w", err)
 	}
 
-	req.Header.Set("User-Agent", "updownio-pulse/"+version)
+	req.Header.Set("User-Agent", "updownio-pulse/"+buildVersion())
 
 	if post {
 		req.Header.Set("Content-Type", "text/plain; charset=utf-8")
