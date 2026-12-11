@@ -1,6 +1,7 @@
 # updownio-pulse
 
 [![CI](https://github.com/chialab/updownio-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/chialab/updownio-pulse/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/chialab/updownio-pulse/graph/badge.svg)](https://codecov.io/gh/chialab/updownio-pulse)
 [![Release](https://img.shields.io/github/v/release/chialab/updownio-pulse?sort=semver)](https://github.com/chialab/updownio-pulse/releases/latest)
 [![Go version](https://img.shields.io/github/go-mod/go-version/chialab/updownio-pulse)](go.mod)
 [![License: MIT](https://img.shields.io/github/license/chialab/updownio-pulse)](LICENSE)
